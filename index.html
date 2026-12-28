@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClockLines</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#1856a2;--t:#e4efff;--glow:#b2dcff">
+  <header>
+    <nav><b><i>⇆</i>ClockLines</b><span>DISTRIBUTED COMPUTING</span></nav>
+    <h1>Compare events across machines</h1>
+    <p>Replay messages with logical clocks to distinguish causal order from concurrency.</p>
+  </header>
+  <main>
+    <aside><h2>Event log</h2>
+<label>Process · Operation · Label<textarea id="data" rows="11" spellcheck="false"></textarea></label>
+<small>Use local, send or recv. Match each receive to an earlier send with the same label.</small>
+<button class="primary" id="go">Replay log →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Message timeline</h2><span class="badge" id="state"></span></div>
+<p>Each row is a process. Arrows connect messages. Select two events below to compare their clocks.</p>
+<div class="scroll" id="diagram"></div>
+<div class="pair"><label>First event<select id="first"></select></label><label>Second event<select id="second"></select></label></div>
+<article id="detail"></article>
+<div class="row"><h2>Logical clocks</h2><small id="order"></small></div>
+<div id="table" class="scroll"></div>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 ClockLines</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
